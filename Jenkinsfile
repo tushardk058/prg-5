@@ -16,9 +16,6 @@ pipeline {
 
         stage('Check Environment') {
             steps {
-                sh 'echo $PATH'
-                sh 'which node'
-                sh 'which npm'
                 sh 'node -v'
                 sh 'npm -v'
             }
@@ -34,16 +31,6 @@ pipeline {
             steps {
                 sh 'npm start'
             }
-        }
-    }
-
-    post {
-        success {
-            echo 'Pipeline executed successfully!'
-        }
-
-        failure {
-            echo 'Pipeline failed!'
         }
     }
 }
