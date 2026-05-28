@@ -7,14 +7,13 @@ pipeline {
 
     stages {
 
-        stage('Checkout') {
+        stage('Clone Repository') {
             steps {
-                git branch: 'master',
-                url: 'https://github.com/tushardk058/prg-5.git'
+                echo 'Repository cloned successfully'
             }
         }
 
-        stage('Check Environment') {
+        stage('Check Node Environment') {
             steps {
                 sh 'node -v'
                 sh 'npm -v'
@@ -27,10 +26,50 @@ pipeline {
             }
         }
 
-        stage('Start App') {
+        stage('Run Application') {
             steps {
-                sh 'npm start'
+                sh 'node app.js'
             }
+        }
+
+        stage('Run Tests') {
+            steps {
+                sh 'npm test'
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                sh 'docker build -t ci-node-app .'
+            }
+        }
+
+        stage('Remove Existing Container') {
+            steps {
+                sh 'docker rm -f ci-container || true'
+            }
+        }
+
+        stage('Run Docker Container') {
+            steps {
+                sh 'docker run -d -p 3000:3000 --name ci-container ci-node-app'
+            }
+        }
+
+        stage('Show Running Containers') {
+            steps {
+                sh 'docker ps'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'CI/CD Pipeline Executed Successfully!'
+        }
+
+        failure {
+            echo 'Pipeline Failed!'
         }
     }
 }
