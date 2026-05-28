@@ -1,25 +1,29 @@
 pipeline {
-agent any
-stages {
-stage('Clone') {
-steps {
-git 'https://github.com/tushardk058/prg-5.git'
-}
-}
-stage('Install') {
-steps {
-bat 'npm install'
-}
-}
-stage('Run App') {
-steps {
-bat 'node app.js'
-}
-}
-stage('Test') {
-steps {
-bat 'npm test'
-}
-}
-}
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/tushardk058/prg-5.git'
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                sh 'npm install'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'npm run build'
+            }
+        }
+
+        stage('Start App') {
+            steps {
+                sh 'npm start'
+            }
+        }
+    }
 }
